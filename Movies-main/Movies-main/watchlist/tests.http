@@ -1,0 +1,48 @@
+### 1) Test Watchlist Direct
+GET http://localhost:8084/api/watchlist/test
+
+
+### 2) Test Watchlist Through Gateway
+GET http://localhost:8090/api/watchlist/test
+
+
+### Login
+POST http://localhost:8090/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "newuser1@gmail.com",
+  "password": "123456"
+}
+
+
+### 4) Get All Movies
+GET http://localhost:8090/api/movies
+
+
+### 5) Get User Watchlist Before Add
+GET http://localhost:8090/api/watchlist/user/1
+
+
+### 6) Add Movie To User Watchlist
+POST http://localhost:8090/api/watchlist/add
+Content-Type: application/json
+Authorization: Bearer PUT_TOKEN_HERE
+
+{
+  "userId": 1,
+  "movieId": 1
+}
+
+
+### 7) Get User Watchlist After Add
+GET http://localhost:8090/api/watchlist/user/1
+
+
+### 8) Delete Watchlist Item
+DELETE http://localhost:8090/api/watchlist/1
+Authorization: Bearer PUT_TOKEN_HERE
+
+
+### 9) Get User Watchlist After Delete
+GET http://localhost:8090/api/watchlist/user/1

@@ -1,0 +1,119 @@
+#################################################
+# AUTH SERVICE
+#################################################
+
+### 1) Login
+POST http://localhost:8090/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "newuser1@gmail.com",
+  "password": "123456"
+}
+
+
+#################################################
+# MOVIES SERVICE
+#################################################
+
+### 2) Get All Movies Before Add
+GET http://localhost:8090/api/movies
+
+
+### 3) Add Movie
+POST http://localhost:8090/api/movies
+Content-Type: application/json
+Authorization: Bearer PUT_TOKEN_HERE
+
+{
+  "title": "Inception",
+  "description": "A mind-bending science fiction movie",
+  "actors": "Leonardo DiCaprio, Joseph Gordon-Levitt, Ellen Page",
+  "posterPath": "inception.jpg",
+  "releaseDate": "2010-07-16",
+  "rating": 8.8,
+  "durationHours": 2,
+  "durationMinutes": 28,
+  "country": "USA",
+  "categoryIds": []
+}
+
+
+### 4) Get All Movies After Add
+GET http://localhost:8090/api/movies
+
+
+### 5) Get Movie By ID
+GET http://localhost:8090/api/movies/1
+
+
+#################################################
+# REVIEW SERVICE
+#################################################
+
+### 6) Get All Reviews Before Add
+GET http://localhost:8090/api/reviews
+
+
+### 7) Add Review
+POST http://localhost:8090/api/reviews
+Content-Type: application/json
+Authorization: Bearer PUT_TOKEN_HERE
+
+{
+  "userId": 4,
+  "movieId": 1,
+  "reviewText": "Great movie"
+}
+
+
+### 8) Get All Reviews After Add
+GET http://localhost:8090/api/reviews
+
+
+### 9) Get Reviews By User
+GET http://localhost:8090/api/reviews/user/4
+
+
+### 10) Get Reviews By Movie
+GET http://localhost:8090/api/reviews/movie/1
+
+
+#################################################
+# WATCHLIST SERVICE
+#################################################
+
+### 11) Test Watchlist Direct
+GET http://localhost:8084/api/watchlist/test
+
+
+### 12) Test Watchlist Through Gateway
+GET http://localhost:8090/api/watchlist/test
+
+
+### 13) Get User Watchlist Before Add
+GET http://localhost:8090/api/watchlist/user/4
+
+
+### 14) Add Movie To User Watchlist
+POST http://localhost:8090/api/watchlist/add
+Content-Type: application/json
+Authorization: Bearer PUT_TOKEN_HERE
+
+{
+  "userId": 4,
+  "movieId": 1
+}
+
+
+### 15) Get User Watchlist After Add
+GET http://localhost:8090/api/watchlist/user/4
+
+
+### 16) Delete Watchlist Item
+DELETE http://localhost:8090/api/watchlist/1
+Authorization: Bearer PUT_TOKEN_HERE
+
+
+### 17) Get User Watchlist After Delete
+GET http://localhost:8090/api/watchlist/user/4
